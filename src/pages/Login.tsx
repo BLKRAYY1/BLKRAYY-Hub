@@ -30,9 +30,9 @@ export default function Login() {
     const { error } = await signIn(data.email, data.password);
     setLoading(false);
     if (error) {
-      toast.error(error);
+      toast.error(error, { duration: 6000 });
     } else {
-      toast.success('Welcome back!');
+      toast.success('Welcome to BLKRAYY HUB!');
       navigate(ROUTE_PATHS.DASHBOARD);
     }
   };
