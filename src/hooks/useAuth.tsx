@@ -29,6 +29,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .select('*')
       .eq('user_id', userId)
       .single();
+    
+    if (error && error.code === 'PGRST116') {
+      // Profile missing? Auto-create it (Auto-Provisioning)
+      const currentUser = (await supabase.auth.getUser()).data.user;
+      if (currentUser) {
+        const { data: newProfile, error: createError } = await supabase.from('profiles').insert({
+          user_id: currentUser.id,
+          username: currentUser.email?.split('@')[0] || 'User',
+          role: currentUser.email === 'owner@blkrayy.com' ? 'owner' : 'user',
+          rayy_coins: 100,
+          total_score: 0
+        }).select().single();
+        
+        if (!createError && newProfile) {
+          setProfile(newProfile as UserProfile);
+          return;
+        }
+      }
+    }
+
     if (!error && data) {
       setProfile(data as UserProfile);
     }
@@ -59,23 +79,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Real-time profile subscription
-  useEffect(() => {
-    if (!user?.id) return;
-    const channel = supabase
-      .channel(`profile:${user.id}`)
-      .on('postgres_changes', {
-        event: '*',
-        schema: 'public',
-        table: 'profiles',
-        filter: `user_id=eq.${user.id}`,
-      }, (payload) => {
-        if (payload.new) setProfile(payload.new as UserProfile);
-      })
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, [user?.id]);
-
   const signUp = async (email: string, password: string, username: string): Promise<{ error: string | null }> => {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) return { error: error.message };
@@ -83,11 +86,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const { error: profileError } = await supabase.from('profiles').insert({
         user_id: data.user.id,
         username,
-        total_score: 0,
-        playtime_seconds: 0,
-        rayy_coins: 100,
         role: email === 'owner@blkrayy.com' ? 'owner' : 'user',
-        is_banned: false,
+        rayy_coins: 100,
+        total_score: 0
       });
       if (profileError) return { error: profileError.message };
     }
