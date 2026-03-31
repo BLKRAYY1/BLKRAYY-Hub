@@ -2,7 +2,11 @@ import React from 'react';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Flame, Coins, Trophy, Clock, Gamepad2, ChevronRight, Zap, Star } from 'lucide-react';
+import { 
+  Flame, Coins, Trophy, Clock, Gamepad2, 
+  ChevronRight, Zap, Star, ShoppingBag, 
+  Award, Users, Globe, LayoutGrid
+} from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
 import Layout from '@/components/Layout';
@@ -141,7 +145,7 @@ export default function Dashboard() {
         {/* Welcome Banner */}
         <motion.div variants={fadeUp}>
           <div className="rounded-2xl p-5 relative overflow-hidden border border-primary/20"
-            style={{ background: 'linear-gradient(135deg, oklch(0.65 0.28 270 / 0.15) 0%, oklch(0.72 0.22 190 / 0.08) 100%)', boxShadow: '0 4px 24px oklch(0.65 0.28 270 / 0.15)' }}>
+            style={{ background: 'linear-gradient(135deg, oklch(0.16 0.03 250), oklch(0.22 0.04 250))', boxShadow: '0 4px 24px oklch(0.65 0.28 270 / 0.15)' }}>
             <div className="absolute top-0 right-0 w-32 h-32 rounded-full opacity-20 -translate-y-8 translate-x-8"
               style={{ background: 'radial-gradient(circle, oklch(0.65 0.28 270), transparent)' }} />
             <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Welcome back</p>
@@ -191,86 +195,39 @@ export default function Dashboard() {
                 {claiming ? '...' : canClaim ? 'Claim!' : 'Claimed'}
               </button>
             </div>
-            {streakCount > 0 && (
-              <div className="mt-3 flex gap-1">
-                {Array.from({ length: Math.min(streakCount, 7) }).map((_, i) => (
-                  <div key={i} className="flex-1 h-1.5 rounded-full bg-accent/70" />
-                ))}
-                {Array.from({ length: Math.max(7 - streakCount, 0) }).map((_, i) => (
-                  <div key={i} className="flex-1 h-1.5 rounded-full bg-muted/50" />
-                ))}
-              </div>
-            )}
           </div>
         </motion.div>
 
-        {/* Quick Games */}
-        <motion.div variants={fadeUp}>
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Quick Play</h3>
-            <button onClick={() => navigate(ROUTE_PATHS.GAMES)} className="text-xs text-primary flex items-center gap-1">
-              All Games <ChevronRight className="w-3 h-3" />
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <GameCard
-              icon={GAME_CONFIG.tap_speed.icon}
-              name={GAME_CONFIG.tap_speed.name}
-              desc="10 second tap battle"
-              gradient="oklch(0.65 0.28 270)"
-              onClick={() => navigate(ROUTE_PATHS.GAME_TAP)}
-            />
-            <GameCard
-              icon={GAME_CONFIG.reaction_timing.icon}
-              name={GAME_CONFIG.reaction_timing.name}
-              desc="Test your reflexes"
-              gradient="oklch(0.72 0.22 190)"
-              onClick={() => navigate(ROUTE_PATHS.GAME_REACTION)}
-            />
-          </div>
-        </motion.div>
-
-        {/* RAYY Coins */}
-        <motion.div variants={fadeUp}>
-          <div className="rounded-2xl p-4 border border-primary/20"
-            style={{ background: 'linear-gradient(135deg, oklch(0.65 0.28 270 / 0.1), oklch(0.16 0.03 250))', boxShadow: '0 4px 16px oklch(0.65 0.28 270 / 0.1)' }}>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30">
-                <Coins className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">RAYY Coins Balance</p>
-                <p className="text-2xl font-bold text-primary font-mono">
-                  {formatCoins(profile?.rayy_coins ?? 0)}
-                </p>
-              </div>
-              <div className="ml-auto">
-                <Zap className="w-5 h-5 text-primary/40" />
-              </div>
-            </div>
-          </div>
+        {/* Main Hub Navigation */}
+        <motion.div variants={fadeUp} className="grid grid-cols-2 gap-3">
+          <HubCard icon={<ShoppingBag />} label="Neon Market" desc="Upgrade your look" onClick={() => navigate(ROUTE_PATHS.SHOP)} color="primary" />
+          <HubCard icon={<Zap />} label="Challenges" desc="Daily quests & goals" onClick={() => navigate(ROUTE_PATHS.CHALLENGES)} color="accent" />
+          <HubCard icon={<Users />} label="Neon Clans" desc="Join the community" onClick={() => navigate(ROUTE_PATHS.CLANS)} color="primary" />
+          <HubCard icon={<Gamepad2 />} label="Games Hub" desc="Play and earn" onClick={() => navigate(ROUTE_PATHS.GAMES)} color="accent" />
         </motion.div>
 
         {/* Recent Games */}
         {recentGames.length > 0 && (
           <motion.div variants={fadeUp}>
-            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Recent Games</h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold text-foreground uppercase tracking-wider" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Recent Activity</h3>
+              <button onClick={() => navigate(ROUTE_PATHS.GAMES)} className="text-[10px] font-bold text-primary uppercase">View All</button>
+            </div>
             <div className="space-y-2">
               {recentGames.map((game) => (
-                <div key={game.id} className="flex items-center justify-between p-3 rounded-xl border border-border/30"
-                  style={{ background: 'oklch(0.16 0.03 250)' }}>
+                <div key={game.id} className="flex items-center justify-between p-3 rounded-xl border border-border/30 bg-muted/10">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">{game.game_type === 'tap_speed' ? '👆' : '⚡'}</span>
                     <div>
                       <p className="text-xs font-semibold text-foreground">
                         {game.game_type === 'tap_speed' ? 'Tap Speed' : 'Reaction Timing'}
                       </p>
-                      <p className="text-xs text-muted-foreground">{new Date(game.created_at).toLocaleDateString()}</p>
+                      <p className="text-[10px] text-muted-foreground">{new Date(game.created_at).toLocaleDateString()}</p>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-primary font-mono">{game.score.toLocaleString()}</p>
-                    <p className="text-xs text-accent">+{game.coins_earned} 🪙</p>
+                    <p className="text-[10px] text-accent font-bold">+{game.coins_earned} 🪙</p>
                   </div>
                 </div>
               ))}
@@ -281,17 +238,15 @@ export default function Dashboard() {
         {/* Update Logs */}
         {updateLogs.length > 0 && (
           <motion.div variants={fadeUp}>
-            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3" style={{ fontFamily: 'Rajdhani, sans-serif' }}>Update Logs</h3>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3" style={{ fontFamily: 'Rajdhani, sans-serif' }}>v2.0 EXPANSION LOGS</h3>
             <div className="space-y-2">
               {updateLogs.map((log) => (
-                <div key={log.id} className="p-3 rounded-xl border border-border/30"
-                  style={{ background: 'oklch(0.16 0.03 250)' }}>
+                <div key={log.id} className="p-3 rounded-xl border border-border/30 bg-muted/5">
                   <div className="flex items-center justify-between mb-1">
                     <p className="text-xs font-bold text-foreground">{log.title}</p>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">v{log.version}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-black">v{log.version}</span>
                   </div>
-                  <p className="text-xs text-muted-foreground line-clamp-2">{log.content}</p>
-                  <p className="text-xs text-muted-foreground/60 mt-1">{new Date(log.created_at).toLocaleDateString()}</p>
+                  <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">{log.content}</p>
                 </div>
               ))}
             </div>
@@ -307,25 +262,32 @@ function StatChip({ icon, label, value, color }: { icon: React.ReactNode; label:
     <div className="flex flex-col gap-1 p-2 rounded-xl bg-background/30 border border-border/30">
       <div className={`flex items-center gap-1 text-${color}`}>
         {icon}
-        <span className="text-[10px] uppercase tracking-wider font-semibold">{label}</span>
+        <span className="text-[9px] uppercase tracking-wider font-bold">{label}</span>
       </div>
       <span className="text-sm font-bold text-foreground font-mono">{value}</span>
     </div>
   );
 }
 
-function GameCard({ icon, name, desc, gradient, onClick }: { icon: string; name: string; desc: string; gradient: string; onClick: () => void }) {
+function HubCard({ icon, label, desc, onClick, color }: { icon: React.ReactNode; label: string; desc: string; onClick: () => void; color: 'primary' | 'accent' }) {
   return (
     <motion.button
       onClick={onClick}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
-      className="p-4 rounded-2xl border text-left w-full transition-all"
-      style={{ background: `linear-gradient(135deg, ${gradient}/15, oklch(0.16 0.03 250))`, borderColor: `${gradient}/30`, boxShadow: `0 4px 16px ${gradient}/10` }}
+      className={`p-4 rounded-3xl border text-left w-full transition-all flex flex-col gap-3 relative overflow-hidden`}
+      style={{ 
+        background: 'oklch(0.16 0.03 250)', 
+        borderColor: 'oklch(0.28 0.045 250 / 0.5)'
+      }}
     >
-      <span className="text-3xl block mb-2">{icon}</span>
-      <p className="text-sm font-bold text-foreground" style={{ fontFamily: 'Rajdhani, sans-serif' }}>{name}</p>
-      <p className="text-xs text-muted-foreground mt-0.5">{desc}</p>
+      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center bg-${color}/10 border border-${color}/30 text-${color}`}>
+        {React.cloneElement(icon as React.ReactElement, { className: 'w-5 h-5' })}
+      </div>
+      <div>
+        <p className="text-sm font-black text-foreground uppercase tracking-tight" style={{ fontFamily: 'Rajdhani, sans-serif' }}>{label}</p>
+        <p className="text-[10px] text-muted-foreground font-medium">{desc}</p>
+      </div>
     </motion.button>
   );
 }
