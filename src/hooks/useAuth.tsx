@@ -17,49 +17,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-const OWNER_EMAIL = 'owner@blkrayy.com';
-
-async function createProfile(userId: string, email: string, username: string) {
-  const { data, error } = await supabase.from('profiles').insert({
-    user_id: userId,
-    username,
-    role: email === OWNER_EMAIL ? 'owner' : 'user',
-    rayy_coins: 100,
-    total_score: 0,
-    playtime_seconds: 0,
-    is_banned: false,
-    is_shadow_banned: false,
-    is_muted: false,
-  }).select().single();
-  return { data, error };
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchOrCreateProfile = async (u: User) => {
-    try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('user_id', u.id)
-        .single();
-
-      if (data) {
-        setProfile(data as UserProfile);
-        return;
-      }
-
-      if (error?.code === 'PGRST116') {
-        const username = (u.email ?? 'user').split('@')[0];
-        const { data: created } = await createProfile(u.id, u.email ?? '', username);
-        if (created) setProfile(created as UserProfile);
-      }
-    } catch {
-      setProfile(null);
+  const fetchProfile = async (userId: string) => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('user_id', userId)
+      .single();
+    if (!error && data) {
+      setProfile(data as UserProfile);
     }
   };
 
@@ -68,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        fetchOrCreateProfile(session.user).finally(() => setLoading(false));
+        fetchProfile(session.user.id).finally(() => setLoading(false));
       } else {
         setLoading(false);
       }
@@ -78,7 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        await fetchOrCreateProfile(session.user);
+        await fetchProfile(session.user.id);
       } else {
         setProfile(null);
       }
@@ -88,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Real-time profile subscription
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
@@ -104,18 +76,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => { supabase.removeChannel(channel); };
   }, [user?.id]);
 
-  const signIn = async (email: string, password: string): Promise<{ error: string | null }> => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return { error: error.message };
-    return { error: null };
-  };
-
   const signUp = async (email: string, password: string, username: string): Promise<{ error: string | null }> => {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) return { error: error.message };
     if (data.user) {
-      await createProfile(data.user.id, email, username);
+      const { error: profileError } = await supabase.from('profiles').insert({
+        user_id: data.user.id,
+        username,
+        total_score: 0,
+        playtime_seconds: 0,
+        rayy_coins: 100,
+        role: email === 'owner@blkrayy.com' ? 'owner' : 'user',
+        is_banned: false,
+      });
+      if (profileError) return { error: profileError.message };
     }
+    return { error: null };
+  };
+
+  const signIn = async (email: string, password: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return { error: error.message };
     return { error: null };
   };
 
@@ -125,7 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const refreshProfile = async () => {
-    if (user) await fetchOrCreateProfile(user);
+    if (user?.id) await fetchProfile(user.id);
   };
 
   const isOwner = profile?.role === 'owner';

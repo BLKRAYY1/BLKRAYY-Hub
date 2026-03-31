@@ -15,10 +15,6 @@ export const ROUTE_PATHS = {
   ADMIN_USERS: '/admin/users',
   ADMIN_SETTINGS: '/admin/settings',
   ADMIN_LOGS: '/admin/logs',
-  SHOP: '/shop',
-  CHALLENGES: '/challenges',
-  CLANS: '/clans',
-  CHAT: '/chat',
 };
 
 // ============================================================
@@ -33,11 +29,7 @@ export interface UserProfile {
   rayy_coins: number;
   role: 'user' | 'owner';
   is_banned: boolean;
-  is_shadow_banned: boolean;
-  is_muted: boolean;
   avatar_url?: string;
-  equipped_avatar?: string;
-  equipped_border?: string;
   created_at: string;
   updated_at: string;
 }
@@ -94,8 +86,6 @@ export interface LeaderboardEntry {
   rayy_coins: number;
   playtime_seconds: number;
   avatar_url?: string;
-  equipped_avatar?: string;
-  equipped_border?: string;
 }
 
 export interface AdminStats {
@@ -104,95 +94,6 @@ export interface AdminStats {
   total_games_played: number;
   total_coins_in_circulation: number;
   banned_users: number;
-}
-
-export interface Item {
-  id: string;
-  name: string;
-  type: 'avatar' | 'border' | 'chat_color';
-  price: number;
-  image_url?: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
-}
-
-export interface UserItem {
-  id: string;
-  user_id: string;
-  item_id: string;
-  is_equipped: boolean;
-  purchased_at: string;
-}
-
-export interface Achievement {
-  id: string;
-  title: string;
-  description: string;
-  icon?: string;
-  requirement_type: string;
-  requirement_value: number;
-  reward_coins: number;
-}
-
-export interface UserAchievement {
-  id: string;
-  user_id: string;
-  achievement_id: string;
-  unlocked_at: string;
-}
-
-export interface Message {
-  id: string;
-  user_id: string;
-  username: string;
-  content: string;
-  is_announcement: boolean;
-  created_at: string;
-}
-
-export interface Quest {
-  id: string;
-  title: string;
-  description: string;
-  reward_coins: number;
-  goal_type: string;
-  goal_value: number;
-}
-
-export interface UserQuest {
-  id: string;
-  user_id: string;
-  quest_id: string;
-  current_value: number;
-  is_completed: boolean;
-  completed_at?: string;
-}
-
-export interface Clan {
-  id: string;
-  name: string;
-  tag: string;
-  owner_id: string;
-  member_count: number;
-  total_clan_score: number;
-  avatar_url?: string;
-  created_at: string;
-}
-
-export interface ClanMember {
-  id: string;
-  clan_id: string;
-  user_id: string;
-  role: 'member' | 'officer' | 'owner';
-  joined_at: string;
-}
-
-export interface Broadcast {
-  id: string;
-  message: string;
-  is_active: boolean;
-  type: 'info' | 'warning' | 'success' | 'error';
-  created_at: string;
-  expires_at?: string;
 }
 
 // ============================================================

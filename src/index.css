@@ -4,49 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
-==========================================================================
-【AI HANDOVER NOTE】
-1. DESIGN PHILOSOPHY:
-   - Cyberpunk Gaming Aesthetic: Dark neon-lit interfaces inspired by arcade cabinets and futuristic gaming lounges
-   - Mobile-First Physicality: Every interaction feels tactile with rim-light effects, neon glows, and depth through layering
-   - Competitive Energy: High-contrast neon accents (electric purple + cyan) against near-black backgrounds create urgency and excitement
-   - Glassmorphism 2.0: Translucent cards with neon borders simulate holographic game panels floating in dark space
-   - Why: Gaming platforms need visceral visual feedback. The dark + neon palette reduces eye strain during extended play while maintaining energy through strategic color pops
-
-2. TYPOGRAPHY:
-   - Display (Rajdhani): Bold geometric sans with condensed proportions — perfect for game titles, scores, and leaderboard headers. Conveys speed and precision
-   - Sans (Inter): Workhorse UI font with excellent legibility at small sizes on mobile. Neutral enough to let neon colors dominate
-   - Mono (JetBrains Mono): Used for currency displays (RAYY Coins), timers, and admin data tables. Monospace creates rhythm in numeric data
-
-3. COLOR SYSTEM:
-   - Brand Primary (Electric Purple H:270): Core identity color mapped to --primary. Used for CTAs, active states, and coin currency UI
-   - Accent (Cyan H:190): Secondary neon for success states, streaks, and interactive highlights. Creates complementary contrast with purple
-   - Background (H:250 near-black): Deep indigo-black (not pure black) maintains color temperature consistency with purple brand
-   - Neon Glow Strategy: --ring uses high chroma purple for focus states. Cards use low-opacity borders with backdrop-blur for depth
-   - Semantic Colors: Destructive uses magenta-red (H:340) instead of pure red to stay within neon palette. Success uses cyan-green (H:160)
-   - Chart Colors: Five distinct neon hues for admin analytics — purple, cyan, magenta, lime, orange
-
-4. USAGE GUIDE:
-   - Layout: Mobile-first with fixed bottom navigation. Desktop uses sidebar for admin. All content cards use dark glassmorphism
-   - Neon Effects: Apply glow via box-shadow with brand colors at 50% opacity. Use backdrop-blur(12px) on card backgrounds
-   - Rim-Light Pattern: Add 1px top border with 30% opacity white on cards to simulate light source from above
-   - Interactive States: Hover increases glow intensity. Active states use solid neon fills with dark foreground
-   - Typography Scale: Display font (Rajdhani) for h1-h3 and scores. Inter for body and UI labels. Mono for all numeric data
-   - Accessibility: Despite dark theme, maintain WCAG AA contrast. Neon accents are supplementary — never sole indicators
-   - Animation: Use transform and opacity for smooth 60fps mobile performance. Avoid heavy filters except backdrop-blur
-==========================================================================
-*/
-
 :root {
-  /* Typography */
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: JetBrains Mono, 'Courier New', monospace;
-  
-  /* Radius */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
   --radius: 0.75rem;
 
-  /* Core UI Tokens */
   --background: oklch(0.98 0.005 270);
   --foreground: oklch(0.15 0.02 270);
   --card: oklch(0.96 0.008 270);
@@ -58,74 +20,55 @@
   --secondary: oklch(0.92 0.01 270);
   --secondary-foreground: oklch(0.22 0.02 270);
   --muted: oklch(0.94 0.008 270);
-  --muted-foreground: oklch(0.48 0.015 270);
-  --accent: oklch(0.65 0.18 190);
-  --accent-foreground: oklch(0.98 0.005 190);
-  --destructive: oklch(0.58 0.22 340);
-  --destructive-foreground: oklch(0.98 0.005 340);
+  --muted-foreground: oklch(0.52 0.015 270);
+  --accent: oklch(0.52 0.18 190);
+  --accent-foreground: oklch(0.98 0.005 270);
+  --destructive: oklch(0.60 0.22 340);
+  --destructive-foreground: oklch(0.98 0.005 270);
   --border: oklch(0.88 0.012 270);
-  --input: oklch(0.90 0.012 270);
+  --input: oklch(0.88 0.012 270);
   --ring: oklch(0.55 0.24 270);
-  
-  /* Chart Tokens */
-  --chart-1: oklch(0.55 0.24 270);
-  --chart-2: oklch(0.65 0.18 190);
-  --chart-3: oklch(0.62 0.26 320);
-  --chart-4: oklch(0.68 0.20 140);
-  --chart-5: oklch(0.65 0.22 40);
-  
-  /* Sidebar Tokens */
-  --sidebar: oklch(0.96 0.008 270);
-  --sidebar-foreground: oklch(0.22 0.02 270);
+  --sidebar-background: oklch(0.96 0.008 270);
+  --sidebar-foreground: oklch(0.25 0.02 270);
   --sidebar-primary: oklch(0.55 0.24 270);
   --sidebar-primary-foreground: oklch(0.98 0.005 270);
   --sidebar-accent: oklch(0.92 0.01 270);
-  --sidebar-accent-foreground: oklch(0.22 0.02 270);
+  --sidebar-accent-foreground: oklch(0.25 0.02 270);
   --sidebar-border: oklch(0.88 0.012 270);
   --sidebar-ring: oklch(0.55 0.24 270);
 }
 
 .dark {
-  --background: oklch(0.12 0.025 250);
-  --foreground: oklch(0.92 0.01 270);
-  --card: oklch(0.16 0.03 250);
-  --card-foreground: oklch(0.90 0.012 270);
-  --popover: oklch(0.14 0.028 250);
-  --popover-foreground: oklch(0.92 0.01 270);
+  --background: oklch(0.11 0.022 250);
+  --foreground: oklch(0.93 0.012 270);
+  --card: oklch(0.155 0.028 250);
+  --card-foreground: oklch(0.93 0.012 270);
+  --popover: oklch(0.14 0.025 250);
+  --popover-foreground: oklch(0.93 0.012 270);
   --primary: oklch(0.65 0.28 270);
-  --primary-foreground: oklch(0.12 0.025 250);
-  --secondary: oklch(0.22 0.04 250);
-  --secondary-foreground: oklch(0.88 0.015 270);
-  --muted: oklch(0.20 0.035 250);
-  --muted-foreground: oklch(0.58 0.02 270);
+  --primary-foreground: oklch(0.11 0.022 250);
+  --secondary: oklch(0.20 0.038 250);
+  --secondary-foreground: oklch(0.85 0.015 270);
+  --muted: oklch(0.18 0.032 250);
+  --muted-foreground: oklch(0.58 0.022 270);
   --accent: oklch(0.72 0.22 190);
-  --accent-foreground: oklch(0.12 0.025 190);
+  --accent-foreground: oklch(0.11 0.022 250);
   --destructive: oklch(0.62 0.28 340);
-  --destructive-foreground: oklch(0.95 0.008 340);
-  --border: oklch(0.28 0.045 250);
-  --input: oklch(0.26 0.042 250);
+  --destructive-foreground: oklch(0.98 0.005 270);
+  --border: oklch(0.26 0.042 258);
+  --input: oklch(0.22 0.038 255);
   --ring: oklch(0.65 0.28 270);
-  
-  /* Chart Tokens */
-  --chart-1: oklch(0.65 0.28 270);
-  --chart-2: oklch(0.72 0.22 190);
-  --chart-3: oklch(0.68 0.30 320);
-  --chart-4: oklch(0.75 0.24 140);
-  --chart-5: oklch(0.70 0.26 40);
-  
-  /* Sidebar Tokens */
-  --sidebar: oklch(0.14 0.028 250);
-  --sidebar-foreground: oklch(0.88 0.015 270);
+  --sidebar-background: oklch(0.10 0.020 250);
+  --sidebar-foreground: oklch(0.88 0.012 270);
   --sidebar-primary: oklch(0.65 0.28 270);
-  --sidebar-primary-foreground: oklch(0.12 0.025 250);
-  --sidebar-accent: oklch(0.22 0.04 250);
-  --sidebar-accent-foreground: oklch(0.88 0.015 270);
-  --sidebar-border: oklch(0.28 0.045 250);
+  --sidebar-primary-foreground: oklch(0.11 0.022 250);
+  --sidebar-accent: oklch(0.17 0.030 250);
+  --sidebar-accent-foreground: oklch(0.88 0.012 270);
+  --sidebar-border: oklch(0.22 0.038 255);
   --sidebar-ring: oklch(0.65 0.28 270);
 }
 
 @theme inline {
-  /* Shadcn Core Mapping */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -145,16 +88,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  /* Charts Mapping */
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  /* Sidebar Mapping */
-  --color-sidebar: var(--sidebar);
+  --color-sidebar-background: var(--sidebar-background);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
@@ -162,52 +96,68 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  /* Typography */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-
-  /* Radius */
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
+* { box-sizing: border-box; }
 
-  html {
-    @apply scroll-smooth antialiased;
-  }
+body {
+  background-color: oklch(0.11 0.022 250);
+  color: oklch(0.93 0.012 270);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
 
-  body {
-    @apply bg-background text-foreground font-sans min-h-screen;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
+/* Neon glow utilities */
+.glow-primary { box-shadow: 0 0 20px oklch(0.65 0.28 270 / 0.35); }
+.glow-accent  { box-shadow: 0 0 20px oklch(0.72 0.22 190 / 0.35); }
+.text-glow-primary { text-shadow: 0 0 16px oklch(0.65 0.28 270 / 0.6); }
+.text-glow-accent  { text-shadow: 0 0 16px oklch(0.72 0.22 190 / 0.6); }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-  }
+/* Code blocks */
+pre {
+  background: oklch(0.09 0.018 250) !important;
+  border: 1px solid oklch(0.26 0.042 258);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.7;
+}
 
-  code, pre {
-    @apply font-mono;
-  }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: oklch(0.18 0.032 250);
+  border: 1px solid oklch(0.26 0.042 258);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.4em;
+  color: oklch(0.72 0.22 190);
+}
 
-  ::selection {
-    @apply bg-primary/20 text-primary;
-  }
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: oklch(0.88 0.012 270);
+}
 
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
-  }
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: oklch(0.14 0.025 250); }
+::-webkit-scrollbar-thumb { background: oklch(0.30 0.05 265); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.45 0.12 270); }
+
+/* Sidebar active link glow */
+.nav-active {
+  color: oklch(0.65 0.28 270);
+  background: oklch(0.65 0.28 270 / 0.10);
+  border-left: 2px solid oklch(0.65 0.28 270);
 }
